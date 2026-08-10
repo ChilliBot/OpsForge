@@ -164,6 +164,8 @@ Future releases will expand support for additional enterprise technologies and i
 
 See [OpsForge Vision Expansion Proposal](docs/vision-expansion-proposal.md) for the longer-term platform direction.
 
+For the build order from here, see [Next Steps](docs/next-steps.md).
+
 ### Version 0.1
 
 - Core troubleshooting methodology
