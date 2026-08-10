@@ -139,6 +139,17 @@ Clearly distinguish:
 
 ---
 
+## Run Locally
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\pip install -e ".[dev]"
+.\.venv\Scripts\opsforge.exe ask "VPN connects but internal DNS does not resolve"
+```
+
+The first version is local only. It loads the Markdown files in `agent/` and `playbooks/`, picks relevant playbooks by keyword, and prints a structured troubleshooting plan.
+
+---
 ## Current Status
 
 This project is currently under active development.
