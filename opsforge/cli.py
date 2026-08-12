@@ -20,6 +20,11 @@ def build_parser() -> argparse.ArgumentParser:
         default=repo_root(),
         help="Repository root containing agent/ and playbooks/",
     )
+    ask.add_argument(
+        "--out",
+        type=Path,
+        help="Save the troubleshooting plan as a Markdown file",
+    )
     return parser
 
 
@@ -31,7 +36,15 @@ def main(argv: list[str] | None = None) -> int:
         load_agent_docs(args.root)
         playbooks = load_playbooks(args.root)
         matched = match_playbooks(args.problem, playbooks)
-        print(build_response(args.problem, matched))
+        response = build_response(args.problem, matched)
+        print(response)
+
+        if args.out:
+            try:
+                args.out.parent.mkdir(parents=True, exist_ok=True)
+                args.out.write_text(f"{response}\n", encoding="utf-8")
+            except OSError as error:
+                parser.error(f"could not save report to {args.out}: {error}")
         return 0
 
     parser.error(f"unknown command: {args.command}")
