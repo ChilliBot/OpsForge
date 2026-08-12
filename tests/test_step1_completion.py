@@ -30,7 +30,6 @@ def test_windows_update_scenario():
     print("[PASS] Windows Update scenario produces detailed output")
     print("\nOutput:")
     print(output)
-    return True
 
 
 def test_network_scenario():
@@ -46,7 +45,6 @@ def test_network_scenario():
     print("[PASS] Network scenario produces structured output")
     print("\nOutput:")
     print(output)
-    return True
 
 
 def test_response_is_concise():
@@ -63,7 +61,6 @@ def test_response_is_concise():
     print(f"[PASS] Response is concise: {len(lines)} lines, {len(output)} characters")
     print("\nOutput:")
     print(output)
-    return True
 
 
 def test_extraction_functions():
@@ -99,7 +96,6 @@ def test_extraction_functions():
     assert len(evidence) > 0
     print(f"[PASS] Extracted {len(evidence)} evidence items")
     
-    return True
 
 
 def main():

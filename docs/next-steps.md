@@ -55,6 +55,8 @@ This makes OpsForge useful for handoffs, tickets, and incident notes.
 
 ## 5. Add simple scenarios for testing
 
+**Status: Complete.** The test suite now covers the five starter scenarios below, including playbook selection and the response format shown in the terminal.
+
 Tests should not only check functions. They should also cover real troubleshooting examples.
 
 Start with a few small scenarios:
