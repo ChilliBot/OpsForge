@@ -6,6 +6,9 @@ from .loader import MarkdownDocument
 from .matcher import Match
 
 
+SECTIONS = ("Problem", "Investigation Path", "Next Steps")
+
+
 def extract_section(content: str, section_name: str) -> str | None:
     """Extract markdown section by heading name."""
     pattern = rf"^(#+)\s+{re.escape(section_name)}\s*$"
