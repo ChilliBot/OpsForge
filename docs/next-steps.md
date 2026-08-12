@@ -26,6 +26,8 @@ Good next improvements:
 
 ## 3. Fill in the empty playbooks
 
+**Status: Complete.** The current Windows, networking, hardware, identity, printing, and documentation placeholders now have practical troubleshooting content and matching tests.
+
 Several playbooks exist as placeholders. Before adding more features, the main Windows, networking, hardware, identity, and documentation playbooks should have enough content to be useful.
 
 A good playbook should include:
