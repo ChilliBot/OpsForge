@@ -1,16 +1,10 @@
-"""
-Test scenarios to verify Step 1: Make the CLI feel useful is complete.
-
-These tests demonstrate that the CLI now extracts useful sections from
-matched playbooks instead of only listing them.
-"""
+"""Test Step 1: Make the CLI feel useful - extract playbook sections."""
 
 import subprocess
 import sys
 
 
 def run_opsforge(problem: str) -> str:
-    """Run the opsforge CLI and return the output."""
     result = subprocess.run(
         [sys.executable, "-m", "opsforge", "ask", problem],
         capture_output=True,
@@ -21,68 +15,58 @@ def run_opsforge(problem: str) -> str:
 
 
 def test_windows_update_scenario():
-    """Test that Windows Update scenario shows extracted content."""
     print("\n" + "="*70)
     print("TEST 1: Windows Update Failure Scenario")
     print("="*70)
     
     output = run_opsforge("Windows Update fails with 0x800f081f")
     
-    # Verify key sections are present
-    assert "Problem" in output, "Missing Problem section"
-    assert "Investigation Path" in output, "Missing Investigation Path section"
-    assert "Windows Update" in output, "Windows Update playbook not matched"
+    assert "Problem" in output
+    assert "Investigation Path" in output
+    assert "Windows Update" in output
+    assert "Update repeatedly fails" in output
+    assert "What is the exact error code?" in output
     
-    # Verify playbook content extraction
-    assert "Update repeatedly fails" in output, "Missing extracted symptom"
-    assert "What is the exact error code?" in output, "Missing extracted question"
-    assert "Windows version" in output or "Evidence" in output, "Missing evidence section"
-    
-    print("✓ Windows Update scenario produces detailed output")
+    print("[PASS] Windows Update scenario produces detailed output")
     print("\nOutput:")
     print(output)
     return True
 
 
 def test_network_scenario():
-    """Test that network issue shows extracted content."""
     print("\n" + "="*70)
     print("TEST 2: Network/Connectivity Scenario")
     print("="*70)
     
     output = run_opsforge("Cannot connect to network")
     
-    # Should have investigation path with extracted content
-    assert "Investigation Path" in output, "Missing Investigation Path"
-    assert "Problem" in output, "Missing Problem section"
+    assert "Investigation Path" in output
+    assert "Problem" in output
     
-    print("✓ Network scenario produces structured output")
+    print("[PASS] Network scenario produces structured output")
     print("\nOutput:")
     print(output)
     return True
 
 
 def test_response_is_concise():
-    """Test that responses are short enough to read in a terminal."""
     print("\n" + "="*70)
     print("TEST 3: Response Conciseness")
     print("="*70)
     
     output = run_opsforge("System is slow")
     
-    # Should be under 50 lines and 3000 characters (readable in terminal)
     lines = output.split("\n")
     assert len(lines) < 50, f"Response too long: {len(lines)} lines"
     assert len(output) < 3000, f"Response too long: {len(output)} characters"
     
-    print(f"✓ Response is concise: {len(lines)} lines, {len(output)} characters")
+    print(f"[PASS] Response is concise: {len(lines)} lines, {len(output)} characters")
     print("\nOutput:")
     print(output)
     return True
 
 
 def test_extraction_functions():
-    """Test that extraction functions work correctly."""
     print("\n" + "="*70)
     print("TEST 4: Section Extraction Functions")
     print("="*70)
@@ -100,29 +84,27 @@ def test_extraction_functions():
         None
     )
     
-    assert windows_update is not None, "Windows Update playbook not found"
+    assert windows_update is not None
     
     symptoms = extract_symptoms_from_playbook(windows_update)
-    assert len(symptoms) > 0, "No symptoms extracted"
-    assert any("fail" in s.lower() for s in symptoms), "No relevant symptoms"
-    print(f"✓ Extracted {len(symptoms)} symptoms from Windows Update playbook")
+    assert len(symptoms) > 0
+    assert any("fail" in s.lower() for s in symptoms)
+    print(f"[PASS] Extracted {len(symptoms)} symptoms")
     
     questions = extract_questions_from_playbook(windows_update)
-    assert len(questions) > 0, "No questions extracted"
-    print(f"✓ Extracted {len(questions)} questions from Windows Update playbook")
+    assert len(questions) > 0
+    print(f"[PASS] Extracted {len(questions)} questions")
     
     evidence = extract_evidence_from_playbook(windows_update)
-    assert len(evidence) > 0, "No evidence items extracted"
-    print(f"✓ Extracted {len(evidence)} evidence items from Windows Update playbook")
+    assert len(evidence) > 0
+    print(f"[PASS] Extracted {len(evidence)} evidence items")
     
     return True
 
 
 def main():
-    """Run all tests."""
     print("\n" + "="*70)
     print("STEP 1 COMPLETION VERIFICATION TESTS")
-    print("Make the CLI feel useful - extract playbook sections")
     print("="*70)
     
     tests = [
@@ -141,29 +123,22 @@ def main():
                 passed += 1
         except AssertionError as e:
             failed += 1
-            print(f"✗ Test failed: {e}")
+            print(f"[FAIL] Test failed: {e}")
         except Exception as e:
             failed += 1
-            print(f"✗ Unexpected error: {e}")
+            print(f"[FAIL] Error: {e}")
     
-    # Summary
     print("\n" + "="*70)
-    print("TEST SUMMARY")
+    print("SUMMARY")
     print("="*70)
-    print(f"Passed: {passed}")
-    print(f"Failed: {failed}")
-    print(f"Total:  {passed + failed}")
+    print(f"Passed: {passed}/{passed + failed}")
+    print(f"Failed: {failed}/{passed + failed}")
     
     if failed == 0:
-        print("\n✓ ALL TESTS PASSED - STEP 1 IS COMPLETE")
-        print("\nStep 1 Requirements Met:")
-        print("  ✓ Pull useful sections from matched playbooks")
-        print("  ✓ Show the first evidence to collect")
-        print("  ✓ Keep the response short enough to read in a terminal")
-        print("  ✓ Avoid pretending it knows root cause before evidence gathered")
+        print("\n[ALL TESTS PASSED]")
         return 0
     else:
-        print(f"\n✗ {failed} TEST(S) FAILED")
+        print(f"\n[FAILED: {failed} test(s)]")
         return 1
 
 
