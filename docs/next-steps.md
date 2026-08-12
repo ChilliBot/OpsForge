@@ -41,6 +41,8 @@ A good playbook should include:
 
 ## 4. Add saved reports
 
+**Status: Complete.** Use `--out` to save the same Markdown plan shown in the terminal. Missing parent folders are created automatically.
+
 Once the CLI output is useful, add an option to save it.
 
 Example:

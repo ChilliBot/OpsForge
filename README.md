@@ -147,6 +147,12 @@ python -m venv .venv
 .\.venv\Scripts\opsforge.exe ask "VPN connects but internal DNS does not resolve"
 ```
 
+Save the same plan as a Markdown report:
+
+```powershell
+.\.venv\Scripts\opsforge.exe ask "Windows Update fails with 0x800f081f" --out reports\windows-update.md
+```
+
 The first version is local only. It loads the Markdown files in `agent/` and `playbooks/`, picks relevant playbooks by keyword, and prints a structured troubleshooting plan.
 
 ---
